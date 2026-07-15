@@ -1,0 +1,121 @@
+\documentclass[UTF8]{ctexart}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,geometry,hyperref}
+\geometry{margin=2.5cm}
+
+\title{存量--流量一致模型说明}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{研究问题与模型目的}
+
+% 写明模型要解释的中国宏观或后凯恩斯 SFC 问题。
+
+\section{部门、资产与制度设定}
+
+\subsection{部门}
+\begin{itemize}
+  \item 家庭
+  \item 企业
+  \item 商业银行
+  \item 政府
+  \item 中央银行
+\end{itemize}
+
+\subsection{资产与负债}
+\begin{itemize}
+  \item 存款 $D$
+  \item 贷款 $L$
+  \item 政府债券 $B$
+  \item 准备金 $H_b$
+  \item 现金 $H_h$
+\end{itemize}
+
+\section{资产负债表矩阵}
+
+\begin{table}[htbp]
+\centering
+\caption{资产负债表矩阵}
+\begin{tabular}{lrrrrr}
+\toprule
+项目 & 家庭 & 企业 & 商业银行 & 政府 & 中央银行 \\
+\midrule
+存款 & $+D_h$ & $+D_f$ & $-D$ & 0 & 0 \\
+贷款 & $-L_h$ & $-L_f$ & $+L$ & 0 & 0 \\
+政府债券 & $+B_h$ & 0 & $+B_b$ & $-B$ & $+B_{cb}$ \\
+准备金 & 0 & 0 & $+H_b$ & 0 & $-H_b$ \\
+现金 & $+H_h$ & 0 & 0 & 0 & $-H_h$ \\
+净值 & $-V_h$ & $-V_f$ & $-V_b$ & $-V_g$ & $-V_{cb}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{交易流量矩阵}
+
+% 用 longtable 写大型交易流量矩阵。
+
+\section{再估值矩阵}
+
+% 若没有资产价格、汇率或通胀重估，可删除本节。
+
+\section{会计恒等式}
+
+\begin{align}
+Y &= C + I + G + X - IM,\\
+\Delta V_h &= YD_h - C + CG_h,\\
+B &= B_h + B_b + B_{cb}.
+\end{align}
+
+\section{行为方程}
+
+\subsection{家庭}
+\begin{align}
+C_t &= \alpha_0 + \alpha_1 YD_{h,t} + \alpha_2 V_{h,t-1}.
+\end{align}
+
+\subsection{企业}
+\begin{align}
+I_t &= \gamma_0 + \gamma_1 u_{t-1} - \gamma_2 r_{L,t-1}.
+\end{align}
+
+\subsection{商业银行}
+\begin{align}
+L_t &= L_{h,t} + L_{f,t},\\
+CAR_t &= \frac{OF_{b,t}}{L_t}.
+\end{align}
+
+\section{政策规则与闭合}
+
+说明外生政策变量、残差变量和冗余方程。
+
+\section{参数与数据口径}
+
+\begin{table}[htbp]
+\centering
+\caption{参数表}
+\begin{tabular}{lll}
+\toprule
+参数 & 含义 & 数值/来源 \\
+\midrule
+$\alpha_1$ & 可支配收入边际消费倾向 & 待校准 \\
+$\alpha_2$ & 财富边际消费倾向 & 待校准 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{一致性检查}
+
+\begin{itemize}
+  \item 资产负债表金融资产行加总为零。
+  \item 交易流量矩阵每行加总为零。
+  \item 存量更新与流量一致。
+  \item 冗余方程已识别并从求解系统中删除。
+\end{itemize}
+
+\section{基准情景与政策冲击}
+
+% 描述基准路径、政策冲击与输出指标。
+
+\end{document}

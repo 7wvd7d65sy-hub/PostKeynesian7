@@ -1,0 +1,4 @@
+interface:
+  display_name: "Post-Keynesian SFC Modeling"
+  short_description: "Guide intake, build LaTeX SFC models, and write R simulations in China empirical formats."
+  default_prompt: "Use $post-keynesian-sfc-modeling to start with mandatory intake questions, formalize an SFC model in LaTeX, and when needed implement the simulation in R following Chinese empirical SFC code style."
